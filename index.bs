@@ -388,14 +388,13 @@ div.enum-description > table > thead > tr > th {
     uses [=sticky activation=] to determine if {{AudioContext}} can be allowed
     to start.
     <pre class="lang-javascript">
-      let ac = new AudioContext();
-      if (navigator.getAutoplayPolicy(ac) === "allowed") {
-        ac.onstatechange = function() {
-          if (ac.state === "running") {
-            // Start running audio app.
-          }
+      const ac = new AudioContext();
+      ac.onstatechange = function() {
+        if (ac.state === "running") {
+          // Start running audio app.
         }
-      } else {
+      };
+      if (navigator.getAutoplayPolicy(ac) !== "allowed") {
         // Display a bit of UI to ask users to start the audio app.
         // Audio starts via calling ac.resume() from a handler, and
         // 'onstatechange' allows knowing when the audio stack is ready.
